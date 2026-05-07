@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Pasha Dog App — The universal social network for every dog breed. Check-in at parks, discover nearby dogs, chat with owners, and lead your neighborhood." />
+  <meta name="keywords" content="dog app, dog social network, pet app, dog park, pasha, dog breeds" />
+  <meta property="og:title" content="Pasha Dog App — Connect Your Dog's World" />
+  <meta property="og:description" content="The universal social network for every breed. Discover friends, check-in at local spots, and lead your neighborhood." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pasha.chat" />
+  <title>Pasha Dog App — Connect Your Dog's World</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #101010;
+      --surface: #1E1E1E;
+      --primary: #FFD700;
+      --text-primary: #FFFFFF;
+      --text-secondary: #A0A0A0;
+      --divider: #2C2C2E;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ── Ambient Glow ── */
+    #ambient-glow {
+      pointer-events: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(255,215,0,0.07) 0%, transparent 70%);
+      transform: translate(-50%, -50%);
+      transition: transform 0.12s ease;
+      z-index: 0;
+      will-change: transform;
+    }
+
+    /* ── Navbar ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 5%;
+      background: rgba(16,16,16,0.75);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .nav-logo {
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .nav-logo span {
+      color: var(--primary);
+    }
+
+    .nav-location {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+    }
+
+    .nav-location strong {
+      color: var(--primary);
+    }
+
+    /* ── Hero ── */
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 5% 80px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255,215,0,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,215,0,0.1);
+      border: 1px solid rgba(255,215,0,0.25);
+      border-radius: 100px;
+      padding: 6px 18px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--primary);
+      text-transform: uppercase;
+      margin-bottom: 32px;
+      animation: fadeDown 0.7s ease both;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+      animation: pulse 2s infinite;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 7vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      max-width: 820px;
+      animation: fadeDown 0.7s 0.1s ease both;
+    }
+
+    .hero h1 .gold {
+      color: var(--primary);
+    }
+
+    .hero p {
+      margin-top: 24px;
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      font-weight: 400;
+      color: var(--text-secondary);
+      max-width: 560px;
+      line-height: 1.7;
+      animation: fadeDown 0.7s 0.2s ease both;
+    }
+
+    .hero-cta {
+      margin-top: 44px;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeDown 0.7s 0.3s ease both;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--primary);
+      color: #101010;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      padding: 16px 36px;
+      border-radius: 100px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 0 28px rgba(255,215,0,0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 0 48px rgba(255,215,0,0.5);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 16px 28px;
+      border-radius: 100px;
+      border: 1px solid var(--divider);
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .hero-scroll {
+      margin-top: 72px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-secondary);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      animation: fadeDown 0.7s 0.5s ease both;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, var(--primary), transparent);
+      animation: scrollLine 2s infinite;
+    }
+
+    /* ── Section Title ── */
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--primary);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .section-sub {
+      margin-top: 14px;
+      color: var(--text-secondary);
+      font-size: 1rem;
+      line-height: 1.7;
+      max-width: 520px;
+    }
+
+    /* ── Features ── */
+    .features {
+      position: relative;
+      z-index: 1;
+      padding: 100px 5%;
+    }
+
+    .features-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .features-header .section-sub {
+      margin: 14px auto 0;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--divider);
+      border-radius: 20px;
+      padding: 40px 36px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+      cursor: default;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      background: radial-gradient(circle at 50% 0%, rgba(255,215,0,0.08) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--primary);
+      box-shadow: 0 0 32px rgba(255,215,0,0.2), 0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    .feature-card:hover::before {
+      opacity: 1;
+    }
+
+    .card-icon {
+      width: 56px; height: 56px;
+      background: rgba(255,215,0,0.1);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 28px;
+      transition: background 0.3s;
+    }
+
+    .feature-card:hover .card-icon {
+      background: rgba(255,215,0,0.18);
+    }
+
+    .card-number {
+      position: absolute;
+      top: 28px; right: 28px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--divider);
+      letter-spacing: 0.08em;
+    }
+
+    .feature-card h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+
+    .feature-card p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .card-tag {
+      display: inline-block;
+      margin-top: 22px;
+      padding: 4px 14px;
+      border-radius: 100px;
+      background: rgba(255,215,0,0.08);
+      border: 1px solid rgba(255,215,0,0.18);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+
+    /* ── App Mockup ── */
+    .app-view {
+      position: relative;
+      z-index: 1;
+      padding: 80px 5% 120px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .app-view-header {
+      margin-bottom: 64px;
+    }
+
+    .app-view-header .section-sub {
+      margin: 14px auto 0;
+    }
+
+    .phone-wrap {
+      position: relative;
+      display: inline-block;
+    }
+
+    .phone-glow {
+      position: absolute;
+      inset: -40px;
+      background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(255,215,0,0.12) 0%, transparent 70%);
+      pointer-events: none;
+      animation: breathe 4s ease-in-out infinite;
+    }
+
+    .phone {
+      width: 260px;
+      background: #1a1a1a;
+      border-radius: 46px;
+      border: 2px solid #2a2a2a;
+      box-shadow:
+        0 0 0 6px #161616,
+        0 40px 80px rgba(0,0,0,0.7),
+        inset 0 1px 0 rgba(255,255,255,0.07);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .phone-notch {
+      width: 100px;
+      height: 28px;
+      background: #161616;
+      border-radius: 0 0 20px 20px;
+      margin: 0 auto 20px;
+    }
+
+    .phone-screen {
+      padding: 0 18px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .phone-status {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.6rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+      padding: 0 4px;
+    }
+
+    .paw-logo {
+      width: 88px;
+      height: 88px;
+      background: radial-gradient(circle, rgba(255,215,0,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.8rem;
+      animation: breathe 3.5s ease-in-out infinite;
+      margin: 10px 0;
+    }
+
+    .phone-app-name {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--primary);
+    }
+
+    .phone-tagline {
+      font-size: 0.6rem;
+      color: var(--text-secondary);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .phone-map {
+      width: 100%;
+      height: 110px;
+      background: #151515;
+      border-radius: 14px;
+      border: 1px solid var(--divider);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .map-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(44,44,46,0.6) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(44,44,46,0.6) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    .map-dot {
+      position: absolute;
+      width: 10px; height: 10px;
+      background: var(--primary);
+      border-radius: 50%;
+      box-shadow: 0 0 10px rgba(255,215,0,0.7);
+    }
+
+    .map-dot:nth-child(2) { top: 30%; left: 35%; animation: mapPulse 2s 0s infinite; }
+    .map-dot:nth-child(3) { top: 55%; left: 60%; animation: mapPulse 2s 0.6s infinite; }
+    .map-dot:nth-child(4) { top: 20%; left: 70%; animation: mapPulse 2s 1.2s infinite; }
+    .map-dot:nth-child(5) { top: 70%; left: 25%; animation: mapPulse 2s 1.8s infinite; }
+
+    .phone-btn {
+      width: 100%;
+      background: var(--primary);
+      color: #101010;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      border: none;
+      border-radius: 100px;
+      padding: 10px;
+      cursor: pointer;
+    }
+
+    .phone-bottom-bar {
+      width: 50px;
+      height: 4px;
+      background: var(--divider);
+      border-radius: 100px;
+      margin: 4px auto 0;
+    }
+
+    .app-stats {
+      display: flex;
+      gap: 48px;
+      margin-top: 56px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+      margin-top: 4px;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── Divider ── */
+    .section-divider {
+      width: 100%;
+      height: 1px;
+      background: var(--divider);
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* ── Footer ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      padding: 60px 5% 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-size: 1.4rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: var(--text-primary);
+    }
+
+    .footer-logo span {
+      color: var(--primary);
+    }
+
+    .footer-tagline {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 14px;
+    }
+
+    .social-link {
+      width: 44px; height: 44px;
+      background: var(--surface);
+      border: 1px solid var(--divider);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      text-decoration: none;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+      color: var(--text-secondary);
+    }
+
+    .social-link:hover {
+      border-color: var(--primary);
+      transform: translateY(-3px);
+      box-shadow: 0 0 16px rgba(255,215,0,0.2);
+      color: var(--primary);
+    }
+
+    .footer-copy {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      opacity: 0.6;
+      border-top: 1px solid var(--divider);
+      width: 100%;
+      max-width: 1100px;
+      padding-top: 28px;
+      margin-top: 10px;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── Animations ── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(1.4); }
+    }
+
+    @keyframes scrollLine {
+      0%   { opacity: 1; transform: scaleY(1) translateY(0); }
+      50%  { opacity: 0.3; transform: scaleY(0.5) translateY(12px); }
+      100% { opacity: 1; transform: scaleY(1) translateY(0); }
+    }
+
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); }
+      50%       { transform: scale(1.06); }
+    }
+
+    @keyframes mapPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50%       { transform: scale(1.7); opacity: 0.4; }
+    }
+
+    /* ── Scroll Reveal ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .features-grid {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      nav { padding: 16px 5%; }
+      .nav-location { display: none; }
+      .hero h1 { font-size: 2.4rem; }
+      .app-stats { gap: 32px; }
+      .phone { width: 230px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Glow -->
+  <div id="ambient-glow" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <nav role="navigation" aria-label="Main Navigation">
+    <a href="#" class="nav-logo"><span>PASHA</span>.CHAT</a>
+    <span class="nav-location">Global <strong>//</strong> Ankara</span>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="home" aria-label="Hero">
+    <span class="hero-badge">Now Live — All Breeds Welcome</span>
+    <h1>Connect Your<br /><span class="gold">Dog's World.</span></h1>
+    <p>The universal social network for every breed. Discover friends, check-in at local spots, and lead your neighborhood.</p>
+    <div class="hero-cta">
+      <a href="#features" class="btn-primary">
+        Get Started
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="#101010" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <a href="#app" class="btn-secondary">
+        See the App
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M8 3v10M13 8H3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </a>
+    </div>
+    <div class="hero-scroll" aria-hidden="true">
+      <div class="scroll-line"></div>
+      Scroll
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features" id="features" aria-label="Features">
+    <div class="features-header reveal">
+      <p class="section-label">Core Features</p>
+      <h2 class="section-title">Everything your dog deserves.</h2>
+      <p class="section-sub">From the park around the corner to the global community — your pup is never alone.</p>
+    </div>
+
+    <div class="features-grid">
+      <!-- Card 1 -->
+      <article class="feature-card reveal">
+        <span class="card-number">01</span>
+        <div class="card-icon" aria-hidden="true">📍</div>
+        <h3>Live Check-ins</h3>
+        <p>See which dogs are at your local park right now. Check in, say hello, and let your pup make new friends in real time.</p>
+        <span class="card-tag">Real-time</span>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="feature-card reveal" style="transition-delay: 0.1s;">
+        <span class="card-number">02</span>
+        <div class="card-icon" aria-hidden="true">💬</div>
+        <h3>Paws-Friendly Chat</h3>
+        <p>Safe, fast, and private messaging between dog owners. No spam, no strangers — just verified neighbours who love their dogs.</p>
+        <span class="card-tag">Secure</span>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="feature-card reveal" style="transition-delay: 0.2s;">
+        <span class="card-number">03</span>
+        <div class="card-icon" aria-hidden="true">🐾</div>
+        <h3>All Breeds United</h3>
+        <p>From tiny Chihuahuas to mighty Great Danes — a global community built for every breed, size, and personality.</p>
+        <span class="card-tag">Global</span>
+      </article>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- App View -->
+  <section class="app-view" id="app" aria-label="App Preview">
+    <div class="app-view-header reveal">
+      <p class="section-label">The App</p>
+      <h2 class="section-title">Premium experience.<br />Zero compromise.</h2>
+      <p class="section-sub">Built for speed, privacy, and joy. Your neighbourhood in your pocket — always.</p>
+    </div>
+
+    <div class="phone-wrap reveal">
+      <div class="phone-glow" aria-hidden="true"></div>
+      <div class="phone" role="img" aria-label="Pasha Dog App mockup">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="phone-status">
+            <span>9:41</span>
+            <span>●●● 5G</span>
+          </div>
+          <div class="paw-logo" aria-label="Pasha paw logo">🐾</div>
+          <div class="phone-app-name">PASHA</div>
+          <div class="phone-tagline">Your neighbourhood,<br />your pack.</div>
+          <div class="phone-map" aria-label="Live map view">
+            <div class="map-grid"></div>
+            <div class="map-dot"></div>
+            <div class="map-dot"></div>
+            <div class="map-dot"></div>
+            <div class="map-dot"></div>
+          </div>
+          <button class="phone-btn">CHECK IN NOW →</button>
+        </div>
+        <div class="phone-bottom-bar"></div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-logo"><span>PASHA</span>.CHAT</div>
+    <p class="footer-tagline">Made with ❤️ for every paw worldwide.</p>
+    <nav class="social-links" aria-label="Social media links">
+      <a href="#" class="social-link" aria-label="Twitter / X">𝕏</a>
+      <a href="#" class="social-link" aria-label="Instagram">📷</a>
+      <a href="#" class="social-link" aria-label="TikTok">🎵</a>
+      <a href="#" class="social-link" aria-label="Discord">💬</a>
+    </nav>
+    <p class="footer-copy">© 2026 Pasha Dog App · pasha.chat · All rights reserved. Built with love for every breed.</p>
+  </footer>
+
+  <script>
+    // Ambient Glow — mouse tracking
+    const glow = document.getElementById('ambient-glow');
+    let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
+    let currentX = mouseX, currentY = mouseY;
+
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+
+    function animateGlow() {
+      currentX += (mouseX - currentX) * 0.08;
+      currentY += (mouseY - currentY) * 0.08;
+      glow.style.transform = `translate(calc(${currentX}px - 50%), calc(${currentY}px - 50%))`;
+      requestAnimationFrame(animateGlow);
+    }
+    animateGlow();
+
+    // Scroll Reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+    reveals.forEach((el) => observer.observe(el));
+
+    // Navbar transparency on scroll
+    const navEl = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        navEl.style.background = 'rgba(16,16,16,0.95)';
+      } else {
+        navEl.style.background = 'rgba(16,16,16,0.75)';
+      }
+    }, { passive: true });
+  </script>
+</body>
+</html>
