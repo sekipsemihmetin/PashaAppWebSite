@@ -1,0 +1,73 @@
+:root { color-scheme: dark; --black: #101010; --gold: #ffd700; --cream: #f6f1e6; --paper: #f4f2ea; }
+* { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--black); color: var(--paper); font: 400 18px/1.55 "Instrument Sans", system-ui, sans-serif; overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 8px; }
+h1, h2, .logo { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 800; letter-spacing: -.03em; text-wrap: balance; }
+h1, h2, p { margin: 0; }
+
+.top { background: var(--gold); color: var(--black); display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px max(5vw, 20px); }
+.logo { font-size: 24px; text-decoration: none; }
+.top nav { display: flex; align-items: center; gap: 28px; font-size: 16px; font-weight: 600; }
+.top nav a { text-decoration: none; }
+.top nav .wide:hover, footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.top .get { background: var(--black); color: var(--paper); padding: 10px 18px; border-radius: 14px; white-space: nowrap; }
+.top .get:hover { background: #2a2925; }
+
+.hero { background: var(--gold); color: var(--black); text-align: center; }
+.hero-text { position: relative; z-index: 1; padding: clamp(28px, 5vh, 64px) 20px 0; }
+h1 { font-size: clamp(42px, 6.6vw, 84px); line-height: 1; max-width: 12em; margin: 0 auto; }
+.hero-text > p:not(.note) { font-size: clamp(18px, 1.6vw, 21px); font-weight: 500; max-width: 32em; margin: 20px auto 26px; text-wrap: balance; }
+.badge { display: inline-block; transition: transform .15s; }
+.badge:hover { transform: translateY(-2px); }
+.badge img { width: 180px; }
+.note { font-size: 15px; margin-top: 14px; }
+/* The art's flat top melts into the gold above; its black hill runs into the next band. */
+.hero-art { position: relative; overflow: hidden; margin-top: -40px; aspect-ratio: 2400 / 800; min-height: 300px; width: 100%; }
+.hero-art img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 0; }
+.hero-art::before { content: ""; position: absolute; inset: 0 0 auto; height: 20%; background: linear-gradient(var(--gold), rgb(255 215 0 / 0)); }
+
+.band { padding: clamp(56px, 7vw, 104px) max(5vw, 20px) 0; }
+.black { background: var(--black); color: var(--paper); }
+.gold { background: var(--gold); color: var(--black); }
+.cream { background: var(--cream); color: var(--black); }
+.row { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 1fr minmax(0, 440px); gap: clamp(32px, 6vw, 96px); align-items: center; }
+.row > img { width: 100%; }
+.flip .text { order: 1; }
+.flip { grid-template-columns: minmax(0, 440px) 1fr; }
+h2 { font-size: clamp(36px, 4.8vw, 60px); line-height: 1.03; }
+.text p { font-size: clamp(18px, 1.6vw, 21px); margin-top: 20px; max-width: 28em; }
+#features { padding-top: 24px; }
+/* These three images end inside the art, so they need room below. */
+.whole { padding-bottom: clamp(40px, 5vw, 72px); }
+
+.care { padding-bottom: clamp(56px, 7vw, 104px); }
+.pair { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); }
+.pair h2 { font-size: clamp(28px, 3vw, 38px); }
+.pair p { margin-top: 12px; max-width: 28em; }
+
+.end { text-align: center; padding-bottom: clamp(56px, 7vw, 104px); }
+.end .icon { margin: 0 auto 24px; border-radius: 22px; }
+.end .badge { margin-top: 28px; }
+.end .note, footer { color: #aaa79d; }
+
+footer { border-top: 1px solid #2e2d29; padding: 32px max(5vw, 20px) 40px; font-size: 15px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; }
+footer nav { display: flex; gap: 24px; }
+.legal { flex-basis: 100%; font-size: 13px; }
+
+@media (max-width: 960px) {
+  .row, .flip { grid-template-columns: 1fr 1fr; gap: 32px; }
+}
+@media (max-width: 760px) {
+  .hero-art { height: 350px; aspect-ratio: auto; }
+  .hero-art img { height: 500px; }
+  .top .wide { display: none; }
+  .row, .flip { grid-template-columns: 1fr; gap: 28px; text-align: center; justify-items: center; }
+  .flip .text { order: 0; }
+  .row > img { max-width: 400px; }
+  .text p { margin-inline: auto; }
+  .pair { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .badge { transition: none; } }
